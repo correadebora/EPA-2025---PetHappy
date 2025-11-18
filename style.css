@@ -1,0 +1,389 @@
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main.tab-content { flex: 1 0 auto; }
+footer, .site-footer { flex-shrink: 0; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.nav-tabs {
+    border-bottom: none;
+    margin-top: 0;
+    padding-top: 0;
+    margin-bottom: 0;
+}
+
+/* Dark-mode  */
+*
+{
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark-toggle{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #333;
+    color: #fff;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.dark-toggle:hover{
+    transform: scale(1.1);
+    background-color: #1f1f1f;
+}
+
+body.dark-mode{
+    background-color: #1e1e1e !important;
+    color: #2a2a2a !important;
+}
+
+body.dark-mode section[style*="background-color: rgba(255, 198, 112, 1)"]{
+    background-color: #2e2e2e !important;
+    color: #f0f0f0 !important;
+    border: 1px solid #444;
+}
+
+body.dark-mode header .nav-link:hover{
+    background-color: #333 !important;
+    color: #4ad7a8 !important;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+body.dark-mode header .nav-link.active{
+    color: #4ad7a8 !important;
+    background-color: transparent !important;
+}
+
+/* CARRINHO!! */
+
+body.dark-mode #carrinho-tab-pane .container{
+    background-color: #2b2b2b !important;
+    color: #f0f0f0 !important;
+    border: 1px solid #2b2b2b !important;
+}
+
+body.dark-mode #carrinho-tab-pane .text-muted{
+    color: #ffffff !important;
+}
+
+body.dark-mode #carrinho-tab-pane .list-group-item{
+    background-color: #2b2b2b !important;
+    color: #4ad7a8 !important;
+    border-color: #000000 !important ;
+}
+
+
+
+/* BOX!!!! */
+
+body.dark-mode #box-tab-pane .card{
+    background-color: #2b2b2b !important;
+    color: #f0f0f0 !important;
+    border: 1px solid #444 !important;
+}
+
+body.dark-mode #box-tab-pane .list-group-item{
+    background-color: #333 !important;
+    color: #ddd !important;
+    border-color: #444 !important ;
+}
+
+body.dark-mode #box-tab-pane .card-title{
+    color: #4ad7a8 !important;
+}
+
+body.dark-mode #box-tab-pane p{
+    color: #e0e0e0 !important
+}
+
+/* MODAL !!*/
+body.dark-mode  #petCadastroModal .modal-body{
+    background-color: #1e1e1e !important;
+    color:rgb(255, 255, 255) !important;
+}
+
+body.dark-mode  #petCadastroModal .modal-header{
+    border-color: #1e1e1e !important;
+}
+
+body.dark-mode  #petCadastroModal .modal-footer{
+    background-color: #1e1e1e !important;
+    border-color: #000000;
+}
+
+body.dark-mode  #petCadastroModal .form-control{
+    background-color: #1e1e1e !important;
+    color: #fff;
+}
+
+body.dark-mode #petCadastroModal .form-select{
+    background-color: #1e1e1e !important;
+    color: #fff;
+}
+
+body.dark-mode #itemInfoModal .modal-body{
+    background-color: #1e1e1e !important;
+    color: #4a9f7b !important;
+}
+
+body.dark-mode #itemInfoModal .modal-header{
+    background-color: #4a9f7b !important;
+    color: #fff !important;
+}
+
+body.dark-mode #itemInfoModal .modal-footer{
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+}
+
+body.dark-mode #itemInfoModal .text-muted{
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+}
+
+
+body.dark-mode  #preferenciasModal .modal-body{
+    background-color: #1e1e1e !important;
+    color:rgb(255, 255, 255) !important;
+}
+
+body.dark-mode  #preferenciasModal .modal-header{
+    border-color: #1e1e1e !important;
+    background-color: #ffffffff !important;
+}
+
+body.dark-mode  #preferenciasModal .modal-footer{
+    background-color: #1e1e1e !important;
+    border-color: #000000;
+}
+
+body.dark-mode  #preferenciasModal .form-control{
+    background-color: #1e1e1e !important;
+    color: #fff;
+}
+
+body.dark-mode #preferenciasModal .form-select{
+    background-color: #1e1e1e !important;
+    color: #fff;
+}
+
+
+textarea::placeholder{
+    color: #535353ff !important;
+}
+
+input::placeholder{
+    color: #535353ff !important;
+}
+
+body.dark-mode #checkoutModal  .modal-header{
+    background-color: #4a9f7b !important;
+}
+
+body.dark-mode #checkoutModal .list-group-item{
+    background-color: #1e1e1e;
+    color: #fff;
+}
+
+body.dark-mode #checkoutModal .small {
+    color: #9c9c9cff !important;
+}
+
+body.dark-mode  #checkoutModal .modal-body{
+    background-color: #1e1e1e !important;
+    color:rgb(255, 255, 255) !important;
+    border-color: #000000;
+}
+
+
+body.dark-mode  #checkoutModal .modal-header{
+    border-color: #1e1e1e !important;
+    color: white !important;
+}
+
+body.dark-mode  #checkoutModal .modal-footer{
+    background-color: #1e1e1e !important;
+    border-color: #000000;
+}
+
+body.dark-mode  #checkoutModal .form-control{
+    background-color: #1e1e1e !important;
+    color: white;
+}
+
+/* CONTATOS */
+
+body.dark-mode #contato-tab-pane .card{
+    background-color: #2b2b2b !important;
+    color: #f0f0f0 !important;
+    border: 1px solid #444 !important;
+}
+
+body.dark-mode #contato-tab-pane .list-group-item{
+    background-color: #333 !important;
+    color: #ddd !important;
+    border-color: #444 !important ;
+}
+
+body.dark-mode #contato-tab-pane .card-title{
+    color: #4ad7a8 !important;
+}
+
+body.dark-mode #contato-tab-pane p{
+    color: #e0e0e0 !important
+}
+
+body.dark-mode header, body.dark-mode footer{
+    background-color: #2a2a2a !important;
+}
+
+body.dark-mode .card{
+    background-color: #2f2f2f !important;
+    border: 1px solid #333232 !important;
+}
+
+body.dark-mode .card-body {
+    background-color: #333 !important;
+    color: #eee !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h5, body.dark-mode p {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode a.btn{
+    background-color: #4a9f7b !important;
+    color: #ddd !important;
+}
+
+body.dark-mode .nav-link{
+    color: #ddd !important;
+}
+
+body.dark-mode .menu{
+    background-color: #333 !important;
+}
+
+
+/* botões */
+#btnTopo {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 1000;
+    font-size: 24px;
+    background-color: #4ad7a8;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#btnTopo:hover {
+    transform: scale(1.1);
+    background-color: #333;
+}
+
+
+#btnVoltarInicio {
+    position: fixed;
+    top: 90px;
+    left: 20px;
+    z-index: 1000;
+    font-size: 24px;
+    background-color: #4ad7a8;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#btnVoltarInicio:hover {
+    transform: scale(1.1);
+    background-color: #1f1f1f;
+}
+
+.secoes-pet {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.secao-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.secao-item:hover {
+    transform: scale(1.05);
+}
+
+.secao-item img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* --- Ajuste visual dos botões de quantidade --- */
+.cart-increase, .cart-decrease {
+  padding: 4px 8px !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  border-radius: 6px !important;
+  min-width: 34px !important;
+  height: 30px !important;
+}
+
+/* espaçamento para os badges de quantidade */
+.cart-increase + .badge, .cart-decrease + .badge {
+  margin: 0 6px;
+}
+
+/* Tornar visual coerente com o tema verde do site */
+.cart-increase.btn-outline-secondary,
+.cart-decrease.btn-outline-secondary {
+  border-color: rgba(53,178,129,0.35) !important;
+  color: rgba(53,178,129,0.9) !important;
+}
+
+.cart-increase.btn-outline-secondary:hover,
+.cart-decrease.btn-outline-secondary:hover {
+  background-color: rgba(53,178,129,0.08) !important;
+}
+
+/* Pequeno ajuste para o layout do modal de checkout */
+#checkoutModalBody .list-group-item {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+#checkoutModalBody h5 {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+

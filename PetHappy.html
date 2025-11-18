@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>PetHappy</title>
+        <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+        <script src="/bootstrap/js/bootstrap.min.js" defer></script>
+    </head>
+
+    <!-- topo -->
+    <body style="background-color:rgba(238, 223, 188, 1);">
+        <header class="bg-light pt-0 p-2 menu d-flex justify-content-between align-items-center w-100">
+            <span class="fs-1">
+                <img alt="logo" src="img/logo.png" />
+            </span>
+
+            <nav>
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <!-- botão de inicio-->
+                        <button aria-controls="inicio-tab-pane" aria-selected="true" class="nav-link active" data-bs-target="#inicio-tab-pane" data-bs-toggle="tab" id="inicio-tab" role="tab" style="color:black;" type="button">INÍCIO</button>
+                    </li>
+
+                    <!-- botão dos produtos-->
+                    <li class="nav-item" role="presentation">
+                        <button aria-controls="produto-tab-pane" aria-selected="false" class="nav-link" data-bs-target="#produto-tab-pane" data-bs-toggle="tab" id="produto-tab" role="tab" style="color: black;" type="button">PRODUTOS</button>
+                    </li>
+
+                    <!-- botão do box-->
+                    <li class="nav-item" role="presentation">
+                        <button aria-controls="box-tab-pane" aria-selected="false" class="nav-link" data-bs-target="#box-tab-pane" data-bs-toggle="tab" id="box-tab" role="tab" style="color: black;" type="button">BOX PETHAPPY</button>
+                    </li>
+
+                    <!-- botão de contato-->
+                    <li class="nav-item" role="presentation">
+                        <button aria-controls="contato-tab-pane" aria-selected="false" class="nav-link" data-bs-target="#contato-tab-pane" data-bs-toggle="tab" id="contato-tab" role="tab" style="color: black;" type="button">CONTATO</button>
+                    </li>
+
+                    <!-- carrinho -->
+                    <li class="nav-item" role="presentation">
+                        <button aria-controls="carrinho-tab-pane" aria-selected="false" class="nav-link" data-bs-target="#carrinho-tab-pane" data-bs-toggle="tab" id="carrinho-tab" role="tab" style="color: black;" type="button">
+                            <svg class="bi bi-cart2" fill="currentColor" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l1.25 5h8.22l1.25-5zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"></path>
+                            </svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- bloco laranja do começo do site -->
+        <main class="tab-content" id="myTabContent">
+            <div aria-labelledby="inicio-tab" class="tab-pane fade show active" id="inicio-tab-pane" role="tabpanel" tabindex="0">
+                <section class="d-flex justify-content-center p-3 rounded-3 mx-5 mt-5" style="background-color: rgba(255, 198, 112, 1); z-index: 2; position: relative; padding-top: 15px;"">
+                    <div class="d-flex justify-content-start align-items-start flex-column col-9 gap-2" >
+                        <h1 class="ms-1 me-1 row-4"> Assine nosso <span style="Color:rgba(53, 178, 129, 1);">Box PetHappy</span>, <br/> cada detalhe personalizado <br/> e pensado no seu pet! </h1>
+
+                    <!-- botão do bloco laranja-->
+                        <a class="btn btn-success" id="btnAssineJa" href="#box-tab-pane" data-bs-toggle="tab"> Assine Já </a>
+                    </div>
+
+                    <!-- doguinho que com certeza é real -->
+                    <div class="d-flex justify-content-end align-items-end col-3">
+                        <img alt="dog" class="ms-auto me-0 mt-2 height-auto width-5 rounded mx-auto d-block col-8" src="img/dog.png" style="position: absolute; bottom: 0; right: 0; width: 320px; height: auto; object-fit: contain; z-index: 1;"/>
+                    </div>
+                </section>
+
+                <section class="d-flex justify-content-center align-items-center flex-row mt-5">
+                    <h2 style="color: black;"> Seções que temos disponíveis no nosso site para seu pet: </h2>
+                </section>
+
+                <section class="d-flex justify-content-center align-items-center flex-row mt-5 row-3 gap-5">
+                        
+                    <!-- botões (coleiras, brinquedos, cama,)-->
+ <div class="secao-item" onclick="abrirProduto('coleiras')" style="cursor:pointer;">
+  <img src="img/coleira1-laranja.png" alt="Coleiras e Guia">
+  <p>Coleiras & Guia</p>
+</div>
+
+<div class="secao-item" onclick="abrirProduto('brinquedos')" style="cursor:pointer;">
+  <img src="img/osso-brinq.png" alt="Brinquedos">
+  <p>Brinquedos</p>
+</div>
+
+<div class="secao-item" onclick="abrirProduto('conforto')" style="cursor:pointer;">
+  <img src="img/cama-laranja.png" alt="Cama e Conforto">
+  <p>Cama & Conforto</p>
+</div>
+
+<div class="secao-item" onclick="abrirProduto('roupas')" style="cursor:pointer;">
+  <img src="img/roupinha-amar.png" alt="Roupas">
+  <p>Roupas</p>
+</div>
+
+                </section>
+
+                <section class="d-flex justify-content-center align-items-center flex-row mt-5">
+                    <h2>Produtos que seu pet pode receber no BOX: </h2>
+                </section>
+
+                <section class="d-flex justify-content-center align-items-center row-4 mt-5 gap-5">
+                    <div class="card" style="width: 18rem;">
+                        <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/coleira para gato.png" />
+                        <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                            <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para gato VIP</h5>
+                            <p class="card-text" style="color: black;"> Coleira em trança verde-água, detalhes em ouro rosê, incluindo uma fivela, um anel para a guia e dois pingentes, os pingentes são uma plaquinha de identificação personalizada e um pingente de lua cravejada, com a possibilidade de vir na sua BOX!</p>
+                        <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);" data-price="30">Assine o plano</a>
+                        </div>
+                    </div>
+
+                    <div class="card" style="width: 18rem;">
+                        <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/coleira+guia2.png" />
+                        <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                            <h5 class="card-title" style="color:rgba(53, 178, 129, 1);"> Kit para cachorro PLUS</h5>
+                            <p class="card-text" style="color: black;">Acompanha coleira e guia, Kit em tom rosa suave, trançados e em ouro rosê, ótima durabilidade, com uma placa de identificação personalizado e um ossinho cravejado. A guia é perfeita, garantindo conforto e firmeza, com a possibilidade de vir na sua BOX!</p>
+                            <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Assine o plano</a>
+                        </div>
+                    </div>
+
+                    <div class="card" style="width: 18rem;">
+                        <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/guia-gato3.png" />
+                        <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                            <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Guia para gato PREMIUM</h5>
+                            <p class="card-text" style="color: black;"> Guia de tecido azul-marinho com estampa de âncoras em estilo náutico, com placa de identificação personalizada, um pingente de peixe e um guizo para localização, possui fecho de engate rápido e ferragens prateadas, com a possibilidade de vir na sua BOX!</p>
+                            <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Assine o plano</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+       <!-- Botões -->
+        <button id="darkModeToggle" title="Mudar tema" class="dark-toggle">🌙</button>
+        <button id="btnTopo" title="Voltar ao topo"><i class="bi bi-arrow-up"></i></button>
+        <button id="btnVoltarInicio" title="Voltar ao Início (ESC)"><i class="bi bi-arrow-left"></i></button>
+ 
+            <!-- seção de produtos -->
+            <div aria-labelledby="produto-tab" class="tab-pane fade" id="produto-tab-pane" role="tabpanel" tabindex="0">
+                <section class="container text-center mt-5">
+                    <h1 style="color: rgba(53, 178, 129, 1);">PRODUTOS</h1>
+                    <p>Confira alguns dos itens incríveis disponíveis na nossa loja PetHappy!</p>
+                </section>
+
+                <section class="container" id="coleiras">
+                    <h1 class="text-center mt-5" style="color: rgba(53, 178, 129, 1);">Coleiras &amp; Guias</h1>
+                    <div class="d-flex flex-row g-4">
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/coleira-couro1.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para cachorro</h5>
+    <div class="produto-preco fw-bold text-success" style="font-size:1.1em;">R$ 30,00</div>
+                                <p class="card-text" style="color: black;"> A coleira para cachorro é um acessório essencial usado no pescoço do animal, feito de materiais como nylon, poliéster ou couro. Sua função primária é ser o ponto de conexão para a guia, garantindo segurança e controle durante os passeios. É também crucial para a identificação do pet, sendo o local onde se prende a plaquinha com contato do tutor. Deve ser ajustável para garantir conforto e evitar fugas.</p>
+                            <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);" data-price="30">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/spike3.png" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> A coleira para cachorro é um acessório essencial usado no pescoço do animal, feito de materiais como nylon, poliéster ou couro. Sua função primária é ser o ponto de conexão para a guia, garantindo segurança e controle durante os passeios. É também crucial para a identificação do pet, sendo o local onde se prende a plaquinha com contato do tutor. Deve ser ajustável para garantir conforto e evitar fugas. </p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/patinha1.jpeg" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> A coleira para cachorro é um acessório essencial usado no pescoço do animal, feito de materiais como nylon, poliéster ou couro. Sua função primária é ser o ponto de conexão para a guia, garantindo segurança e controle durante os passeios. É também crucial para a identificação do pet, sendo o local onde se prende a plaquinha com contato do tutor. Deve ser ajustável para garantir conforto e evitar fugas.</p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                        
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/estampada5.png" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> A coleira para cachorro é um acessório essencial usado no pescoço do animal, feito de materiais como nylon, poliéster ou couro. Sua função primária é ser o ponto de conexão para a guia, garantindo segurança e controle durante os passeios. É também crucial para a identificação do pet, sendo o local onde se prende a plaquinha com contato do tutor. Deve ser ajustável para garantir conforto e evitar fugas. </p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                            <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/coleiras_guias/kitty5.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Coleira para cachorro</h5>
+                                <p class="card-text" style="color: black;"> A coleira para cachorro é um acessório essencial usado no pescoço do animal, feito de materiais como nylon, poliéster ou couro. Sua função primária é ser o ponto de conexão para a guia, garantindo segurança e controle durante os passeios. É também crucial para a identificação do pet, sendo o local onde se prende a plaquinha com contato do tutor. Deve ser ajustável para garantir conforto e evitar fugas.    </p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+                        
+                    </div>
+            </section>
+                 
+
+                <section class="container" id="brinquedos">
+                    <h1 class="text-center mt-5" style="color: rgba(53, 178, 129, 1);">Brinquedos</h1>
+                    <div class="d-flex flex-row">
+                
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/brinquedos/joao-bobo5.jpg" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Brinquedo para gato</h5>
+                                <p class="card-text" style="color: black;"> Os brinquedos para pets (cães e gatos) são acessórios essenciais feitos de materiais seguros (nylon, borracha, pelúcia), com o objetivo de promover o enriquecimento ambiental. Eles combatem o tédio e a ansiedade, estimulam os instintos naturais (como caçar ou roer), incentivam o exercício físico e mental e ajudam a fortalecer o vínculo com o tutor. A escolha deve sempre priorizar a segurança e ser adequada ao porte e temperamento do animal.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/brinquedos/rato4.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Brinquedo para gato</h5>
+                                <p class="card-text" style="color: black;"> Os brinquedos para pets (cães e gatos) são acessórios essenciais feitos de materiais seguros (nylon, borracha, pelúcia), com o objetivo de promover o enriquecimento ambiental. Eles combatem o tédio e a ansiedade, estimulam os instintos naturais (como caçar ou roer), incentivam o exercício físico e mental e ajudam a fortalecer o vínculo com o tutor. A escolha deve sempre priorizar a segurança e ser adequada ao porte e temperamento do animal. </p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/brinquedos/girafa1.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Brinquedo para gato</h5>
+                                <p class="card-text" style="color: black;"> Os brinquedos para pets (cães e gatos) são acessórios essenciais feitos de materiais seguros (nylon, borracha, pelúcia), com o objetivo de promover o enriquecimento ambiental. Eles combatem o tédio e a ansiedade, estimulam os instintos naturais (como caçar ou roer), incentivam o exercício físico e mental e ajudam a fortalecer o vínculo com o tutor. A escolha deve sempre priorizar a segurança e ser adequada ao porte e temperamento do animal.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/brinquedos/laser3.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Brinquedo para gato</h5>
+                                <p class="card-text" style="color: black;"> Os brinquedos para pets (cães e gatos) são acessórios essenciais feitos de materiais seguros (nylon, borracha, pelúcia), com o objetivo de promover o enriquecimento ambiental. Eles combatem o tédio e a ansiedade, estimulam os instintos naturais (como caçar ou roer), incentivam o exercício físico e mental e ajudam a fortalecer o vínculo com o tutor. A escolha deve sempre priorizar a segurança e ser adequada ao porte e temperamento do animal.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/brinquedos/bola-erva2.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Brinquedo para gato</h5>
+                                <p class="card-text" style="color: black;"> Os brinquedos para pets (cães e gatos) são acessórios essenciais feitos de materiais seguros (nylon, borracha, pelúcia), com o objetivo de promover o enriquecimento ambiental. Eles combatem o tédio e a ansiedade, estimulam os instintos naturais (como caçar ou roer), incentivam o exercício físico e mental e ajudam a fortalecer o vínculo com o tutor. A escolha deve sempre priorizar a segurança e ser adequada ao porte e temperamento do animal.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                    </div>
+            </section>
+
+                <!-- CAMA E CONFORTO -->
+                <section class="container" id="conforto">
+                    <h1 class="text-center mt-5" style="color: rgba(53, 178, 129, 1);">Cama & Conforto</h1>
+                    <div class="d-flex flex-row">
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/cama/cama-coroa1.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Cama para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As camas e cobertas para cães e gatos são acessórios essenciais de descanso e refúgio. As camas (almofadas, colchonetes, ou tocas) são feitas de materiais macios e acolchoados para garantir conforto e isolamento térmico do chão. As cobertas (mantas) fornecem aquecimento extra. Juntas, elas definem um espaço seguro e higiênico crucial para o bem-estar e o repouso do pet.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/cama/comum2.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Cama para cachorro</h5>
+                                <p class="card-text" style="color: black;">As camas e cobertas para cães e gatos são acessórios essenciais de descanso e refúgio. As camas (almofadas, colchonetes, ou tocas) são feitas de materiais macios e acolchoados para garantir conforto e isolamento térmico do chão. As cobertas (mantas) fornecem aquecimento extra. Juntas, elas definem um espaço seguro e higiênico crucial para o bem-estar e o repouso do pet. </p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+
+                         <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/cama/cesto5.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Cama para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As camas e cobertas para cães e gatos são acessórios essenciais de descanso e refúgio. As camas (almofadas, colchonetes, ou tocas) são feitas de materiais macios e acolchoados para garantir conforto e isolamento térmico do chão. As cobertas (mantas) fornecem aquecimento extra. Juntas, elas definem um espaço seguro e higiênico crucial para o bem-estar e o repouso do pet.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div> 
+                    
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/cama/cama-coroa2.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Cama para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As camas e cobertas para cães e gatos são acessórios essenciais de descanso e refúgio. As camas (almofadas, colchonetes, ou tocas) são feitas de materiais macios e acolchoados para garantir conforto e isolamento térmico do chão. As cobertas (mantas) fornecem aquecimento extra. Juntas, elas definem um espaço seguro e higiênico crucial para o bem-estar e o repouso do pet. </p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/cama/cesto2.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Cama para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As camas e cobertas para cães e gatos são acessórios essenciais de descanso e refúgio. As camas (almofadas, colchonetes, ou tocas) são feitas de materiais macios e acolchoados para garantir conforto e isolamento térmico do chão. As cobertas (mantas) fornecem aquecimento extra. Juntas, elas definem um espaço seguro e higiênico crucial para o bem-estar e o repouso do pet.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="container" id="roupas">
+                    <h1 class="text-center mt-5" style="color: rgba(53, 178, 129, 1);">Roupas</h1>
+                    <div class="d-flex flex-row">
+                    
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/roupas/classic1.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Roupa para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As roupas para pets (cães e gatos) são vestimentas feitas de tecidos macios (fleece, soft, algodão), com duas finalidades principais: proteção térmica (contra o frio, especialmente em casacos e suéteres) e estilo. O design é adaptado para a mobilidade e o conforto do animal, devendo ser dimensionado corretamente pelo tórax e comprimento do pet.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <img alt="coleira-vip" class="card-img-top" src="img/roupas/classic5.png" />
+                            <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Roupa para cachorro</h5>
+                                <p class="card-text" style="color: black;"> As roupas para pets (cães e gatos) são vestimentas feitas de tecidos macios (fleece, soft, algodão), com duas finalidades principais: proteção térmica (contra o frio, especialmente em casacos e suéteres) e estilo. O design é adaptado para a mobilidade e o conforto do animal, devendo ser dimensionado corretamente pelo tórax e comprimento do pet.</p>
+                                <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                            </div>
+                        </div>
+
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/roupas/halloween.png" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Roupa para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> As roupas para pets (cães e gatos) são vestimentas feitas de tecidos macios (fleece, soft, algodão), com duas finalidades principais: proteção térmica (contra o frio, especialmente em casacos e suéteres) e estilo. O design é adaptado para a mobilidade e o conforto do animal, devendo ser dimensionado corretamente pelo tórax e comprimento do pet.</p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/roupas/lenço1.png" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Roupa para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> As roupas para pets (cães e gatos) são vestimentas feitas de tecidos macios (fleece, soft, algodão), com duas finalidades principais: proteção térmica (contra o frio, especialmente em casacos e suéteres) e estilo. O design é adaptado para a mobilidade e o conforto do animal, devendo ser dimensionado corretamente pelo tórax e comprimento do pet.</p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                            <div class="card" style="width: 18rem;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/roupas/lenço3.png" />
+                                <div class="card-body" style="background-color:rgba(255, 198, 112, 1);">
+                                    <h5 class="card-title" style="color:rgba(53, 178, 129, 1);">Roupa para cachorro</h5>
+                                    <p class="card-text" style="color: black;"> As roupas para pets (cães e gatos) são vestimentas feitas de tecidos macios (fleece, soft, algodão), com duas finalidades principais: proteção térmica (contra o frio, especialmente em casacos e suéteres) e estilo. O design é adaptado para a mobilidade e o conforto do animal, devendo ser dimensionado corretamente pelo tórax e comprimento do pet. </p>
+                                    <a class="btn" href="#" style="background-color:rgba(53, 178, 129, 1);">Adicionar no carrinho</a>
+                                </div>
+                            </div>
+
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- seção BOX -->
+            <div aria-labelledby="box-tab" class="tab-pane fade" id="box-tab-pane" role="tabpanel" tabindex="0">
+                <section class="container text-center mx-auto mt-5">
+                    <h1 style="color:rgba(53, 178, 129, 1);"> Box PetHappy</h1>
+                    <p>Transforme o dia do seu melhor amigo em uma festa com o Box Pet Happy, a assinatura mensal feita com carinho e pensada especialmente para o bem-estar e diversão do seu pet! Todo mês, você recebe uma caixa surpresa repleta de produtos exclusivos, como brinquedos, acessórios, petiscos e itens de cuidado, escolhidos conforme o tamanho e o estilo do seu bichinho. Mais do que uma caixa, é uma experiência de amor e alegria entregue direto na sua porta. Escolha o plano que mais combina com seu pet: </p>
+                </section>
+
+                
+                <section class="container py-5">
+                    <div class="row justify-content-center g-4">
+                        <div class="col-md-4 col-lg-3 mb-auto">
+                            <div class="card h-100 text-center shadow-sm">
+                                <div class="card-header text-white fw-bold" style="background-color: rgba(53, 178, 129, 1);"> PLUS </div>
+                                <div class="card-body">
+                                    <h5 class="card-title fs-1">R$49,99</h5>
+                                    <p class="card-text"> 
+                                        
+                                        <ul class="list-group">
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Brinquedo surpresa</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Petisco saudável</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Roupa personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Coleira personalizada</li>
+                                           
+                                        </ul>   
+
+                                    </p>
+                                    <a class="btn btn-assinar fw-bold text-white w-100" href="#" style="background-color:rgba(53, 178, 129, 1);"> ASSINAR PLANO PLUS </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-lg-3 mb-auto">
+                            <div class="card h-100 text-center shadow-sm">
+                                <div class="card-header text-white fw-bold" style="background-color: rgba(53, 178, 129, 1);"> VIP </div>
+                                <div class="card-body">
+
+                                     <h5 class="card-title fs-1">R$99,99</h5>
+                                    <p class="card-text">
+                                    
+                                        <ul class="list-group">
+                                       
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Brinquedos supresa</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Petisco saudável</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Roupa personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Coleira + guia personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Cama personalizada </li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Cobertor personalizado</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> 2 Pingentes para coleira personalizados</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Mimo supresa</li>
+                                       
+                                        </ul>  
+
+                                    </p>
+
+                                    <a class="btn btn-assinar fw-bold text-white w-100" href="#" style="background-color:rgba(53, 178, 129, 1);"> ASSINAR PLANO VIP </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-lg-3 mb-auto">
+                            <div class="card h-100 text-center shadow-sm">
+                                <div class="card-header text-white fw-bold" style="background-color: rgba(53, 178, 129, 1);"> PREMIUM </div>
+                                <div class="card-body">
+
+                                    <h5 class="card-title fs-1">R$79,99</h5>
+                                    <p class="card-text"> 
+
+                                         <ul class="list-group">
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Brinquedo supresa</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Petisco saudável</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Roupa personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Coleira personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Guia personalizada</li>
+                                            <li class="list-group-item"><i class="bi bi-check-circle "></i> Cama personalizada </li>
+                                            
+                                        </ul>  
+
+                                    </p>
+                                   
+                                    <a class="btn btn-assinar fw-bold text-white w-100" href="#" style="background-color:rgba(53, 178, 129, 1);"> ASSINAR PLANO PREMIUM </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- contatos -->
+
+            <div aria-labelledby="contato-tab" class="tab-pane fade" id="contato-tab-pane" role="tabpanel" tabindex="0">
+                <div class="container py-4">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-4">
+                            <div class="card shadow h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center" style="color:rgba(53, 178, 129, 1);">ETEC Sales Gomes</h5>
+                                    <p class="card-text">B. Guedes, Prç. Adelaide Guedes, 1 - Centro, Tatuí - SP, 18270-02</p>
+                                    <p class="card-text">Telefone: (15) 3251-4242</p>
+                                    <p class="card-text">Email: e101.secretaria@etec.sp.gov.br</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card shadow h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center" style="color:rgba(53, 178, 129, 1);">Alunas Participantes</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Kailani Ribeiro </li>
+                                        <li class="list-group-item">Débora Corrêa </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card shadow h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center" style="color:rgba(53, 178, 129, 1);">Professores do Curso</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Prof. Giovanni</li>
+                                        <li class="list-group-item">Prof. Felipe</li>
+                                        <li class="list-group-item">Prof. Diogo</li>
+                                        <li class="list-group-item">Prof. Rogério</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                        <div class="col-12 mt-4">
+    <div class="card shadow">
+        <div class="card-body p-0">
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1831.575220489238!2d-47.8456641!3d-23.3465636!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5d92ba0c5107d%3A0x7ed3c17aec5ab394!2sEscola%20T%C3%A9cnica%20Estadual%20Sales%20Gomes%20-%20Tatu%C3%AD!5e0!3m2!1spt-BR!2sbr!4v1761268468045!5m2!1spt-BR!2sbr" 
+                    width="100%" height="400"
+                    style="border:0;" allowfullscreen=""
+                    loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+
+        
+
+
+            <!-- Carrinho -->
+            <div aria-labelledby="carrinho-tab" class="tab-pane fade" id="carrinho-tab-pane" role="tabpanel" tabindex="0">
+                <div class="container d-flex justify-content-center rounded-3 align-items-center mt-5 flex-row row-12" style="background-color: white;">
+                                <img alt="coleira-vip" class="card-img-top" src="img/cesta.png" style="width: 150px; display: block; margin: 0 auto;"/>
+                    <div class="container mt-5 p-1 rounded-8 mb-auto col-6 " style="background-color: white; ">
+                    <h3 class="mb-3 col-6"> <i class="bi bi-bag-heart"></i> CARRINHO</h3>
+
+                    <div id="cart-container">
+                        <p class="text-muted">Seu carrinho está vazio.</p>
+                    </div>
+
+                    <div class="mt-3 d-flex gap-2 mb-3 ">
+                        <button id="clear-cart" class="btn btn-danger">Esvaziar carrinho</button>
+                        <button id="checkout" style="background-color:rgba(53, 178, 129, 1);" class="btn text-white">Finalizar compra</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="p-5 mt-5" style="background-color:rgb(255, 179, 71) ;"> </footer>
+
+        <script crossorigin="anonymous" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+       
+        <!-- Checar carrinho  -->
+        <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="checkoutModalLabel">Finalizar compra</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="checkoutModalBody">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" style="background-color:rgba(53, 178, 129, 1) ;" class="btn text-white" id="confirmPurchase">Confirmar compra</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Cadastro Pet -->
+        <div class="modal fade" id="petCadastroModal" tabindex="-1" aria-labelledby="petCadastroModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: rgba(53, 178, 129, 1); color: white;">
+                        <h5 class="modal-title" id="petCadastroModalLabel">Cadastro do Pet</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formCadastroPet" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="nomePet" class="form-label">Nome do Pet</label>
+                                <input type="text" class="form-control" id="nomePet" required>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="idadePet" class="form-label">Idade</label>
+                                    <input type="number" class="form-control" id="idadePet" required>
+                                </div>
+                                <div class="col">
+                                    <label for="alturaPet" class="form-label">Altura (cm)</label>
+                                    <input type="number" class="form-control" id="alturaPet" required>
+                                </div>
+                                <div class="col">
+                                    <label for="pesoPet" class="form-label">Peso (kg)</label>
+                                    <input type="number" step="0.1" class="form-control" id="pesoPet" required>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="sexoPet" class="form-label">Sexo</label>
+                                    <select class="form-select" id="sexoPet" required>
+                                        <option value="">Selecione</option>
+                                        <option value="macho">Macho</option>
+                                        <option value="femea">Fêmea</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label for="racaPet" class="form-label">Raça</label>
+                                    <input type="text" class="form-control" id="racaPet" required>
+                                </div>
+                                <div class="col">
+                                    <label for="corPet" class="form-label">Cor</label>
+                                    <input type="text" class="form-control" id="corPet" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Possui alguma condição especial?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="condicaoEspecial" id="semCondicao" value="nao" checked>
+                                    <label class="form-check-label" for="semCondicao">Não</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="condicaoEspecial" id="comCondicao" value="sim">
+                                    <label class="form-check-label" for="comCondicao">Sim</label>
+                                </div>
+                            </div>
+                            <div id="tipoCondicao" class="mb-3" style="display: none;">
+                                <label class="form-label">Tipo de condição:</label>
+                                <select class="form-select" id="selectTipoCondicao">
+                                    <option value="">Selecione</option>
+                                    <option value="doenca">Doença</option>
+                                    <option value="alergia">Alergia</option>
+                                    <option value="deficiencia">Deficiência Física</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success" id="btnAvancarPreferencias">Avançar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Preferências -->
+        <div class="modal fade" id="preferenciasModal" tabindex="-1" aria-labelledby="preferenciasModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: rgba(53, 178, 129, 1); color: white;">
+                        <h5 class="modal-title" id="preferenciasModalLabel">Preferências do Pet</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formPreferencias" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="corPreferida" class="form-label">Cor Preferida</label>
+                                <select class="form-select" id="corPreferida" required>
+                                    <option value="">Selecione</option>
+                                    <option value="aleatorio">Aleatório</option>
+                                    <option value="azul">Azul</option>
+                                    <option value="rosa">Rosa</option>
+                                    <option value="vermelho">Vermelho</option>
+                                    <option value="verde">Verde</option>
+                                    <option value="amarelo">Amarelo</option>
+                                    <option value="laranja">Laranja</option>
+                                    <option value="preto">Preto</option>
+                                    <option value="branco">Branco</option>
+                                    <option value="cinza">Cinza</option>
+                                    <option value="roxo">Roxo</option>
+                                    <option value="marrom">Marrom</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="marcaFavorita" class="form-label">Marca Favorita</label>
+                                <input type="text" class="form-control" id="marcaFavorita" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="estiloRoupa" class="form-label">Estilo de Roupa Preferida</label>
+                                <select class="form-select" id="estiloRoupa" required>
+                                    <option value="">Selecione</option>
+                                    <option value="aleatorio">Aleatório</option>
+                                    <option value="moletom">Moletom</option>
+                                    <option value="camiseta">Camiseta</option>
+                                    <option value="vestido">Vestido</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="restricoes" class="form-label">Restrições ou Observações</label>
+                                <textarea class="form-control" id="restricoes" rows="3" placeholder="Digite aqui itens que seu pet não pode/deve receber..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success" id="btnConfirmarAssinatura">Confirmar Assinatura</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src="script.js"></script>
+    </body>
+        <!-- Modal de confirmação de item -->
+        <div class="modal fade" id="itemInfoModal" tabindex="-1" aria-labelledby="itemInfoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="itemInfoModalLabel">Detalhes do Produto</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex flex-column align-items-center gap-3">
+                            <img id="itemInfoImg" src="" alt="Imagem do produto" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px;">
+                            <div class="fw-bold fs-5" id="itemInfoNome"></div>
+                            <div class="text-muted" id="itemInfoDesc"></div>
+                            <div class="fw-bold fs-6">Preço: <span id="itemInfoPreco"></span></div>
+                            <div class="">Cor: <span id="itemInfoCor">Única</span></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" style="background-color:rgba(53, 178, 129, 1); ;" class="btn text-white" id="confirmAddToCartBtn">Adicionar ao carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Easter egg do cachorrinho -->
+<img id="dogEasterEgg" src="img/cachorrinho.gif" alt="Cachorrinho girando"
+     style="position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 140px; z-index: 9999; display: none; pointer-events: none;">
+
+    </body>
+    </html>
